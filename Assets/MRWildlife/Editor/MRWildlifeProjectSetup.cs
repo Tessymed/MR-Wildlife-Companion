@@ -258,6 +258,7 @@ namespace MRWildlife.EditorTools
             var envManager = envGo.AddComponent<MREnvironmentManager>();
             var spawner = envGo.AddComponent<GreyboxParrotSpawner>();
             var ptOcclusionCtrl = envGo.AddComponent<Quest3PassthroughOcclusionController>();
+            var m0Hud = envGo.AddComponent<Quest3FeasibilityHud>();
 
             var envSo = new SerializedObject(envManager);
             envSo.FindProperty("activeSpecies").objectReferenceValue = profile;
@@ -281,12 +282,57 @@ namespace MRWildlife.EditorTools
             ctrlSo.FindProperty("activeSpecies").objectReferenceValue = profile;
             ctrlSo.ApplyModifiedPropertiesWithoutUndo();
 
+            var hudSo = new SerializedObject(m0Hud);
+            hudSo.FindProperty("environmentManager").objectReferenceValue = envManager;
+            hudSo.FindProperty("parrotSpawner").objectReferenceValue = spawner;
+            hudSo.FindProperty("mrukProvider").objectReferenceValue = mrukProvider;
+            hudSo.FindProperty("passthroughController").objectReferenceValue = ptOcclusionCtrl;
+            hudSo.FindProperty("userHeadTransform").objectReferenceValue = headTransform;
+            hudSo.ApplyModifiedPropertiesWithoutUndo();
+
             EditorSceneManager.SaveScene(scene, Wp2ScenePath);
             RegisterSceneInBuildSettings(Wp2ScenePath);
             AssetDatabase.SaveAssets();
             Selection.activeGameObject = envGo;
 
             Debug.Log($"[MRWildlife] WP2 Quest 3 MRUK scene created at {Wp2ScenePath} and added as Build Scene 0! Press Play to test with MRUK simulated rooms or Build & Run to Quest 3.");
+        }
+
+        [MenuItem("MR Wildlife/WP3/Attach M0 HUD & Verify Quest 3 Build", priority = 60)]
+        public static void PrepareWp3Quest3BuildMenu()
+        {
+            ApplyQuest3AndroidSettings();
+
+            Scene scene = EditorSceneManager.OpenScene(Wp2ScenePath, OpenSceneMode.Single);
+            var envManager = Object.FindFirstObjectByType<MREnvironmentManager>();
+            if (envManager == null)
+            {
+                Debug.LogWarning("[MRWildlife] WP2 scene missing MREnvironmentManager — rebuilding WP2_Quest3_MRUK.unity cleanly.");
+                BuildWp2Quest3MrukSceneMenu();
+                return;
+            }
+
+            var envGo = envManager.gameObject;
+            var hud = envGo.GetComponent<Quest3FeasibilityHud>() ?? envGo.AddComponent<Quest3FeasibilityHud>();
+            var ovrRig = Object.FindFirstObjectByType<OVRCameraRig>();
+            Transform headTransform = ovrRig != null
+                ? (ovrRig.transform.Find("TrackingSpace/CenterEyeAnchor") ?? ovrRig.transform)
+                : null;
+
+            var hudSo = new SerializedObject(hud);
+            hudSo.FindProperty("environmentManager").objectReferenceValue = envManager;
+            hudSo.FindProperty("parrotSpawner").objectReferenceValue = envGo.GetComponent<GreyboxParrotSpawner>();
+            hudSo.FindProperty("mrukProvider").objectReferenceValue = envGo.GetComponent<MrukRoomDataProvider>();
+            hudSo.FindProperty("passthroughController").objectReferenceValue = envGo.GetComponent<Quest3PassthroughOcclusionController>();
+            hudSo.FindProperty("userHeadTransform").objectReferenceValue = headTransform;
+            hudSo.ApplyModifiedPropertiesWithoutUndo();
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, Wp2ScenePath);
+            RegisterSceneInBuildSettings(Wp2ScenePath);
+            AssetDatabase.SaveAssets();
+
+            Debug.Log("[MRWildlife] WP3 M0 Quest 3 Build Ready! Active Build Scene 0: WP2_Quest3_MRUK.unity with M0 Feasibility HUD attached. Connect Quest 3 via USB-C and click File > Build Profiles > Build And Run.");
         }
 
         private static Material CreateOrUpdateDepthOcclusionMaterial()

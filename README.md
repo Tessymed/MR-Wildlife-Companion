@@ -27,8 +27,8 @@ Rather than a pet simulator, MR Wildlife Companions frames the user as a respect
 | **WP0** | Kickoff & Governance | Locked PRD decisions, African grey parrot versioned KB JSON, `SpeciesProfileConfig`, `AnimalEventBus`, room-agnostic `RoomAffordanceAnalyzer` + `SyntheticRoomTestProvider`, exhaustive 3D asset spec | ✅ Done |
 | **WP1** | Quest 3 & XR Foundation | Unity `6000.6.10f1` Android ARM64/IL2CPP/Vulkan/Min SDK 32, Meta XR Core + MRUK (`210.0.0`), OpenXR (`1.18.1` + Meta OpenXR `2.7.0`), AI Navigation (`2.0.17`), `0.33 m` scale-accurate greybox parrot & freestanding perch, WP1 bootstrap scene | ✅ Done |
 | **WP2** | MRUK Room & Passthrough | `MrukRoomDataProvider` bridging real Quest 3 MRUK rooms to `IRoomDataProvider`, Passthrough rig, URP depth-only static occlusion (`EffectMesh`) + Quest 3 Depth API dynamic occlusion, runtime `SceneNavigation` NavMesh (`0.14 m` agent), Editor 3D room preview mode | ✅ Done |
-| **WP3** | M0 Feasibility Build | First on-device Quest 3 spatial proof APK build validating scale, perch placement, Passthrough occlusion, and Tier 1/2/3 fallbacks | 🔄 Next Up |
-| **WP4** | M1 Spatial Animal Integration | Rigged 3D African grey parrot FBX, Animator state machine, additive head/eye tracking, foot-perch alignment, safe flight splines | ⬜ Upcoming |
+| **WP3** | M0 Feasibility Build | First on-device Quest 3 spatial proof APK verified: Boundaryless MR (`BOUNDARY_VISIBILITY`), real-room MRUK alignment (`SceneDataSource.Device` + WorldLock + axis-agnostic top-face + `GLOBAL_MESH` height snap), anti-shimmer `EffectMesh`, on-device M0 HUD & Touch controller cycling | ✅ Done |
+| **WP4** | M1 Spatial Animal Integration | Rigged 3D African grey parrot FBX, Animator state machine, additive head/eye tracking, foot-perch alignment, safe flight splines | 🔄 Next Up |
 | **WP5** | M2 Behavior & Habitat | Probabilistic ethogram FSM/BT, authored branch & foraging props (oil palm nut, seed pod, bark strip) | ⬜ Upcoming |
 | **WP6–WP8** | M3 Interaction & Audio | Meta Hand Tracking gestures (beckon, summon, dismiss), cautious inspect/retreat, contact shadows, Depth API hand occlusion, 3D spatial wildlife audio + guide ducking | ⬜ Upcoming |
 | **WP9–WP10** | M4–M5 Genie Naturalist AI | Luminous orb visual, Quest mic + VAD + STT → Gemini RAG over versioned species JSON + `AnimalEventBus` rolling buffer → Google/ElevenLabs TTS + offline fallback | ⬜ Upcoming |
@@ -79,7 +79,8 @@ Rather than a pet simulator, MR Wildlife Companions frames the user as a respect
             ├── RoomAffordanceAnalyzer.cs   # 3-tier room-agnostic analyzer + flight personal-space safety
             ├── SyntheticRoomTestProvider.cs# 4-archetype Editor room simulator (QA matrix)
             ├── MrukRoomDataProvider.cs     # Meta MRUK 210.0.0 room-agnostic IRoomDataProvider
-            ├── Quest3PassthroughOcclusionController.cs # Passthrough, static/dynamic occlusion, NavMesh & Editor 3D preview
+            ├── Quest3PassthroughOcclusionController.cs # Passthrough, boundary suppression, occlusion, NavMesh & Editor 3D preview
+            ├── Quest3FeasibilityHud.cs     # On-device Quest 3 M0 diagnostics HUD & Touch Plus controls
             ├── MREnvironmentManager.cs     # Spatial orchestrator, ROOM_READY events & debug gizmos
             └── GreyboxParrotSpawner.cs     # Real-scale greybox & Tier 2/3 floor perch spawner
 ```
@@ -103,6 +104,10 @@ For the full 3D African grey parrot asset, rig, animation, prop, and spatial aud
 
 ## Development Progress Log
 
+- **2026-12-10 — WP3 Complete (M0 Feasibility Verified on Meta Quest 3):**
+  - Deployed and verified on-device Quest 3 standalone APK (`WP2_Quest3_MRUK.unity`): clean Insight Passthrough, true-to-life `0.33 m` African grey parrot scale, responsive Touch Plus controls (`[A]` perch hop, `[B]` HUD toggle, `[X]` room reload, `[Y]` room-mesh alignment view).
+  - Enabled Contextual Boundaryless MR (`com.oculus.permission.BOUNDARY_VISIBILITY` + `shouldBoundaryVisibilityBeSuppressed`) so users walk freely across their scanned room without Guardian lockout.
+  - Hardened `MrukRoomDataProvider` for real Quest 3 hardware: forced `SceneDataSource.Device` on Android (never fake prefab fallback), axis-agnostic 8-corner `VolumeBounds` top-face extraction, strict floor-to-ceiling safety bounds, multi-room/WorldLock re-sync, `GLOBAL_MESH` surface-height raycast snap + `4 mm` anti-clipping contact bias, and `EffectMesh` `GLOBAL_MESH` exclusion to eliminate coplanar Z-fighting shimmer.
 - **2026-12-10 — WP2 Complete (MRUK Room Provider, Passthrough, Occlusion & Runtime NavMesh):**
   - Implemented `MrukRoomDataProvider` converting Meta MRUK `210.0.0` Z-up plane/volume anchors into room-agnostic Y-up surfaces (with automatic Tier 3 Passthrough fallback).
   - Implemented `Quest3PassthroughOcclusionController` + stereo-safe `MRDepthOcclusionOnly.shader` for Insight Passthrough underlay, `EffectMesh` static room occlusion & colliders, Quest 3 `EnvironmentDepthManager` dynamic occlusion, `SceneNavigation` runtime NavMesh (`0.14 m` agent radius), and automatic 3D architectural room preview + Right-Click/WASD camera navigation in Editor Play Mode without an HMD.

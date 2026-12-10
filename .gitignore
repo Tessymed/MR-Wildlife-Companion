@@ -8,6 +8,7 @@
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
+/.utmp/
 
 # Asset Store, Recovery & Meta local simulation caches
 /Assets/AssetStoreTools*
@@ -55,6 +56,8 @@ sysinfo.txt
 *.unitypackage
 *.app
 crashlytics-build.properties
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+*_BurstDebugInformation_DoNotShip/
 
 # Local API Keys & Secrets (WP9+ Gemini / TTS credentials — NEVER commit)
 .env

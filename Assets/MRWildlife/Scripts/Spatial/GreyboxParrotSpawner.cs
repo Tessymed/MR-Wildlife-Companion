@@ -32,6 +32,10 @@ namespace MRWildlife.Spatial
         private int _currentPerchIndex = -1;
 
         public GameObject ActiveAnimalInstance => _activeAnimalInstance;
+        public PerchTarget CurrentPerchTarget =>
+            _lastMap != null && _currentPerchIndex >= 0 && _currentPerchIndex < _lastMap.perchTargets.Count
+                ? _lastMap.perchTargets[_currentPerchIndex]
+                : null;
 
         private void Awake()
         {
@@ -88,6 +92,7 @@ namespace MRWildlife.Spatial
 
         public void HandleSpatialMapReady(RoomSpatialMap map)
         {
+            string previousTargetId = CurrentPerchTarget?.targetId;
             _lastMap = map;
             if (map == null || speciesProfile == null)
                 return;
@@ -95,7 +100,22 @@ namespace MRWildlife.Spatial
             RebuildSyntheticSurfacePreview(map);
             UpdateFreestandingFloorPerch(map);
 
-            PerchTarget target = map.recommendedSpawnTarget;
+            // Preserve the active perch across minor WorldLock / room refinements so the parrot stays rock-steady
+            PerchTarget target = null;
+            if (!string.IsNullOrEmpty(previousTargetId))
+            {
+                for (int i = 0; i < map.perchTargets.Count; i++)
+                {
+                    if (map.perchTargets[i].targetId == previousTargetId)
+                    {
+                        target = map.perchTargets[i];
+                        break;
+                    }
+                }
+            }
+
+            if (target == null)
+                target = map.recommendedSpawnTarget;
             if (target == null && map.perchTargets.Count > 0)
                 target = map.perchTargets[0];
 

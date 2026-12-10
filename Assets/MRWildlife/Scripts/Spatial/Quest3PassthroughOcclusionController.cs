@@ -30,6 +30,10 @@ namespace MRWildlife.Spatial
         [SerializeField] private SceneNavigation sceneNavigation;
         [SerializeField] private SpeciesProfileConfig activeSpecies;
 
+        [Header("Boundaryless Mixed Reality (Quest 3)")]
+        [Tooltip("Suppresses the Guardian boundary while Passthrough is active so the user can walk freely anywhere inside their scanned room.")]
+        [SerializeField] private bool suppressBoundaryInPassthrough = true;
+
         [Header("Dynamic Occlusion Settings (Quest 3 Depth API)")]
         [SerializeField] private bool enableEnvironmentDepthOcclusion = true;
         [SerializeField] private OcclusionShadersMode depthOcclusionMode = OcclusionShadersMode.SoftOcclusion;
@@ -43,9 +47,18 @@ namespace MRWildlife.Spatial
         [SerializeField] private float editorFlySpeed = 2.0f;
 
         private bool _isEditorPreviewActive;
+        private bool _isDebugRoomMeshVisible;
+        private Material _savedOcclusionMaterial;
+        private Material _debugRoomMaterial;
         private float _editorYaw;
         private float _editorPitch;
         private MREnvironmentManager _envManager;
+
+        public bool IsDepthOcclusionActive =>
+            environmentDepthManager != null && environmentDepthManager.enabled && EnvironmentDepthManager.IsSupported;
+        public bool IsNavMeshReady { get; private set; }
+        public bool IsBoundarySuppressed => ovrManager != null && ovrManager.isBoundaryVisibilitySuppressed;
+        public bool IsDebugRoomMeshVisible => _isDebugRoomMeshVisible;
 
         private void Awake()
         {
@@ -143,6 +156,14 @@ namespace MRWildlife.Spatial
             {
                 ovrManager.isInsightPassthroughEnabled = true;
                 ovrManager.trackingOriginType = OVRManager.TrackingOrigin.FloorLevel;
+                ovrManager.shouldBoundaryVisibilityBeSuppressed = suppressBoundaryInPassthrough;
+            }
+
+            if (roomOcclusionEffectMesh != null)
+            {
+                // Prevent coplanar Z-fighting shimmer between GLOBAL_MESH and semantic furniture/wall boxes
+                roomOcclusionEffectMesh.Labels &= ~MRUKAnchor.SceneLabels.GLOBAL_MESH;
+                _savedOcclusionMaterial = roomOcclusionEffectMesh.MeshMaterial;
             }
 
             if (passthroughLayer != null)
@@ -285,7 +306,69 @@ namespace MRWildlife.Spatial
                 return;
 
             sceneNavigation.BuildSceneNavMeshForRoom(room, clearExistingNavMesh: true);
+            IsNavMeshReady = true;
             Debug.Log($"[Quest3PassthroughOcclusion] Built runtime NavMesh for MRUK room '{room.name}' (agentRadius={sceneNavigation.AgentRadius:F2}m).");
+        }
+
+        /// <summary>
+        /// Toggles EffectMesh between invisible depth-only occlusion (production MR) and a visible translucent tint
+        /// so you can verify exact alignment between Meta's scanned furniture and your real room on Quest 3.
+        /// </summary>
+        [ContextMenu("Toggle Room Mesh Debug Alignment View")]
+        public void ToggleRoomMeshDebugView()
+        {
+            if (roomOcclusionEffectMesh == null)
+                return;
+
+            _isDebugRoomMeshVisible = !_isDebugRoomMeshVisible;
+
+            if (_isDebugRoomMeshVisible)
+            {
+                if (_debugRoomMaterial == null)
+                {
+                    Shader lit = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Universal Render Pipeline/Lit");
+                    if (lit != null)
+                    {
+                        _debugRoomMaterial = new Material(lit);
+                        if (_debugRoomMaterial.HasProperty("_Surface"))
+                            _debugRoomMaterial.SetFloat("_Surface", 1f); // Transparent in URP
+                        _debugRoomMaterial.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                        _debugRoomMaterial.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                        _debugRoomMaterial.SetInt("_ZWrite", 0);
+                        _debugRoomMaterial.renderQueue = 3000;
+                        Color tint = new Color(0.15f, 0.85f, 0.65f, 0.28f);
+                        if (_debugRoomMaterial.HasProperty("_BaseColor"))
+                            _debugRoomMaterial.SetColor("_BaseColor", tint);
+                        else
+                            _debugRoomMaterial.color = tint;
+                    }
+                }
+
+                ApplyMaterialToEffectMesh(_debugRoomMaterial);
+            }
+            else if (_savedOcclusionMaterial != null)
+            {
+                ApplyMaterialToEffectMesh(_savedOcclusionMaterial);
+            }
+
+            Debug.Log($"[Quest3PassthroughOcclusion] Room Mesh Debug View: {(_isDebugRoomMeshVisible ? "VISIBLE" : "INVISIBLE OCCLUSION")}");
+        }
+
+        private void ApplyMaterialToEffectMesh(Material mat)
+        {
+            if (roomOcclusionEffectMesh == null || mat == null)
+                return;
+
+            roomOcclusionEffectMesh.MeshMaterial = mat;
+            foreach (var kv in roomOcclusionEffectMesh.EffectMeshObjects)
+            {
+                if (kv.Value != null && kv.Value.effectMeshGO != null)
+                {
+                    var rend = kv.Value.effectMeshGO.GetComponent<Renderer>();
+                    if (rend != null)
+                        rend.sharedMaterial = mat;
+                }
+            }
         }
     }
 }
