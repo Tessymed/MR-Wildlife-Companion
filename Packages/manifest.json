@@ -11,7 +11,6 @@
   "dependencies": {
     "com.meta.xr.mrutilitykit": "210.0.0",
     "com.meta.xr.sdk.core": "210.0.0",
-    "com.meta.xr.sdk.interaction.ovr": "210.0.0",
     "com.unity.ai.navigation": "2.0.17",
     "com.unity.collab-proxy": "2.14.0",
     "com.unity.ide.rider": "3.1.0",

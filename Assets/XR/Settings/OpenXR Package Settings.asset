@@ -248,7 +248,16 @@ MonoBehaviour:
   required: 0
   customRuntimeLoaderName: 
   m_ApiLayers:
-    m_Collection: []
+    m_Collection:
+    - m_Json:
+        name: XR_APILAYER_METAX_operator
+        library_path: ./XrApiLayer_METAX_operator.dll
+        api_version: 1.1
+        implementation_version: 1
+        description: API layer that providing agentic interface for OpenXR
+      m_JsonFileName: XrApiLayer_METAX_operator.json
+      m_LibraryArchitecture: 1
+      m_IsEnabled: 1
 --- !u!114 &-7717429172136442248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1532,7 +1541,6 @@ MonoBehaviour:
   - {fileID: -623235500686452578}
   - {fileID: -4344628798722303492}
   - {fileID: -5018152771062090195}
-  - {fileID: 7863004798613072165}
   - {fileID: -4260326796658419968}
   - {fileID: 2419101274150588296}
   - {fileID: 6071274028339513896}
@@ -2195,7 +2203,6 @@ MonoBehaviour:
   - {fileID: -3949973412085636033}
   - {fileID: -3185487557182847423}
   - {fileID: -5244810787017695551}
-  - {fileID: -6308062799265315583}
   - {fileID: -1205910185991222441}
   - {fileID: -825411329681509446}
   - {fileID: 9160874615454433261}
