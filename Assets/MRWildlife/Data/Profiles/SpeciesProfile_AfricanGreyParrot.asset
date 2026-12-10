@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 296b6adcb542f6145b4ad34490dc55d7, type: 3}
+  m_Name: SpeciesProfile_AfricanGreyParrot
+  m_EditorClassIdentifier: Assembly-CSharp::MRWildlife.Core.SpeciesProfileConfig
+  speciesId: psittacus_erithacus
+  commonName: African Grey Parrot
+  scientificName: Psittacus erithacus
+  knowledgeBaseJson: {fileID: 4900000, guid: 5e29e9f4516a0b741a1c584dc3ea1c86, type: 3}
+  bodyLengthMeters: 0.33
+  standingHeightMeters: 0.26
+  wingspanMeters: 0.49
+  bodyRadiusMeters: 0.14
+  allowedMovements: -1
+  walkSpeedMps: 0.22
+  shortFlightSpeedMps: 1.35
+  maxSingleFlightDistanceMeters: 3.2
+  flightClearanceRadiusMeters: 0.32
+  minSurfaceSpanMeters: 0.22
+  minHeadroomMeters: 0.5
+  preferredPerchHeightRange: {x: 0.55, y: 1.75}
+  surfaceEdgeInsetMeters: 0.12
+  preferredSurfaces: 080000000200000003000000040000000500000001000000i
+  userFaceExclusionRadiusMeters: 0.7
+  comfortableApproachDistanceMeters: 0.95
+  spawnDistanceRangeMeters: {x: 1.35, y: 2.4}
+  startleProximityMeters: 0.55
+  allowDirectPetting: 0
+  animalPrefab: {fileID: 0}
+  fallbackGreyboxPrefab: {fileID: 4945662024518543499, guid: b906b0f5bcf2cc548adda394f25f1b7f, type: 3}
+  authoredPerchPrefab: {fileID: 0}
+  freestandingFloorPerchPrefab: {fileID: 7369435044016540882, guid: 68d6473e062362940802402eef8dd61f, type: 3}
+  foragingPropPrefabs: []
+  naturalCallClips: []
+  ambientHabitatLoop: {fileID: 0}
+  behaviors:
+  - behaviorId: perch_scan
+    factualLabel: perch scan animation
+    baseWeight: 3.5
+    cooldownSeconds: 4
+    minDurationSeconds: 5
+    maxDurationSeconds: 11
+    requiresElevatedPerch: 0
+    requiresForagingProp: 0
+    requiresClimbableBranch: 0
+  - behaviorId: short_flight
+    factualLabel: short controlled flight animation
+    baseWeight: 2
+    cooldownSeconds: 12
+    minDurationSeconds: 2
+    maxDurationSeconds: 4.5
+    requiresElevatedPerch: 0
+    requiresForagingProp: 0
+    requiresClimbableBranch: 0
+  - behaviorId: beak_assisted_climb
+    factualLabel: beak-assisted climbing animation
+    baseWeight: 1.8
+    cooldownSeconds: 14
+    minDurationSeconds: 4
+    maxDurationSeconds: 8
+    requiresElevatedPerch: 0
+    requiresForagingProp: 0
+    requiresClimbableBranch: 1
+  - behaviorId: forage_investigate
+    factualLabel: foraging investigation animation
+    baseWeight: 2.4
+    cooldownSeconds: 10
+    minDurationSeconds: 5
+    maxDurationSeconds: 10
+    requiresElevatedPerch: 0
+    requiresForagingProp: 1
+    requiresClimbableBranch: 0
+  - behaviorId: preen_groom
+    factualLabel: feather preening animation
+    baseWeight: 1.4
+    cooldownSeconds: 18
+    minDurationSeconds: 6
+    maxDurationSeconds: 12
+    requiresElevatedPerch: 1
+    requiresForagingProp: 0
+    requiresClimbableBranch: 0
+  - behaviorId: vocalize_wild_call
+    factualLabel: species vocalization playback
+    baseWeight: 1.6
+    cooldownSeconds: 15
+    minDurationSeconds: 1.5
+    maxDurationSeconds: 3.5
+    requiresElevatedPerch: 0
+    requiresForagingProp: 0
+    requiresClimbableBranch: 0

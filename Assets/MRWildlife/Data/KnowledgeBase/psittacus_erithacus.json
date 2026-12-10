@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": "0.1.0-draft",
+  "last_updated_utc": "2026-12-10T15:46:00Z",
+  "verification_note": "WP0 baseline compiled from PRD references. Authoritative IUCN Red List record and licensing/attribution terms must be re-verified before public or commercial release.",
+  "species_profile": {
+    "species_id": "psittacus_erithacus",
+    "common_name": "African Grey Parrot",
+    "alternate_names": [
+      "Congo African Grey Parrot",
+      "Grey Parrot"
+    ],
+    "scientific_name": "Psittacus erithacus",
+    "taxonomy": {
+      "kingdom": "Animalia",
+      "phylum": "Chordata",
+      "class": "Aves",
+      "order": "Psittaciformes",
+      "family": "Psittacidae",
+      "genus": "Psittacus"
+    },
+    "physical_dimensions": {
+      "body_length_m": 0.33,
+      "standing_height_m": 0.26,
+      "wingspan_m": 0.49,
+      "mass_grams_range": [380, 500]
+    },
+    "native_range": "Equatorial West and Central Africa, from Cote d'Ivoire and Ghana east through Cameroon, Congo Basin, and Uganda to western Kenya and northwestern Tanzania.",
+    "habitat": "Lowland tropical rainforests, gallery forests, forest edges, wooded savannas, and mangrove areas; often roosts communally in tall canopy trees and visits forest clearings.",
+    "diet": "Primarily frugivorous and granivorous: African oil palm nuts (Elaeis guineensis), seeds, fruits, nuts, berries, bark, and occasional leafy matter; also visits mineral-rich clay licks.",
+    "ecological_role": "Important canopy seed predator and seed disperser in African tropical forest ecosystems.",
+    "social_framing": "Wild African grey parrots are highly social, intelligent forest birds that are typically wary of unfamiliar humans. In this mixed-reality encounter, the user is framed as a respectful observer rather than a pet owner."
+  },
+  "iucn_assessment": {
+    "authority": "IUCN Red List / BirdLife International",
+    "taxon_id": 22724813,
+    "category_code": "EN",
+    "category_name": "Endangered",
+    "criteria": "A2bcd+3bcd+4bcd",
+    "assessment_year": 2021,
+    "population_trend": "Decreasing",
+    "periodic_assessment_disclaimer": "IUCN Red List categories reflect periodic scientific assessments (latest listed assessment: 2021), not live real-time population monitoring.",
+    "rationale_summary": "Rapid population declines across much of its West and Central African range driven by intense trapping for the international wild bird trade combined with ongoing deforestation and loss of mature nesting trees.",
+    "primary_threats": [
+      "Unsustainable trapping and illegal trade for the captive pet market",
+      "Deforestation, selective logging, and agricultural conversion reducing mature cavity-nesting trees",
+      "Local hunting and habitat fragmentation"
+    ],
+    "source_url": "https://datazone.birdlife.org/species/factsheet/grey-parrot-psittacus-erithacus"
+  },
+  "ethogram_behaviors": [
+    {
+      "behavior_id": "perch_scan",
+      "factual_label": "perch scan animation",
+      "category": "vigilance",
+      "description": "Perched upright with deliberate lateral head turns and eye focus to monitor surroundings. Wild parrots rely on visual vigilance from elevated canopy branches to detect predators and flock activity.",
+      "context": "Elevated validated surface or authored branch perch.",
+      "evidence_type": "authored_simulation",
+      "confidence": "high",
+      "animation_mapping": "Idle_Perch_Scan_02",
+      "source_ids": ["maryland_zoo_agp", "wpt_agp"]
+    },
+    {
+      "behavior_id": "short_flight",
+      "factual_label": "short controlled flight animation",
+      "category": "locomotion",
+      "description": "Brief, direct flight between elevated perches. In the wild, grey parrots are strong fliers that travel between roosting trees and foraging patches across the canopy.",
+      "context": "Prevalidated elevated points with obstacle and personal-space clearance.",
+      "evidence_type": "authored_simulation",
+      "confidence": "high",
+      "animation_mapping": "TakeOff_FromPerch -> Flight_Loop_Forward -> Landing_ToPerch",
+      "source_ids": ["maryland_zoo_agp", "wpt_agp"]
+    },
+    {
+      "behavior_id": "beak_assisted_climb",
+      "factual_label": "beak-assisted climbing animation",
+      "category": "locomotion",
+      "description": "Using the hooked beak as a third limb to grip and steady the body while zygodactyl feet (two toes forward, two toes back) step along branches.",
+      "context": "Authored virtual branch or angled perch structure.",
+      "evidence_type": "authored_simulation",
+      "confidence": "high",
+      "animation_mapping": "Climb_Branch_Up / Climb_Branch_Down",
+      "source_ids": ["maryland_zoo_agp", "wpt_agp"]
+    },
+    {
+      "behavior_id": "forage_investigate",
+      "factual_label": "foraging investigation animation",
+      "category": "foraging",
+      "description": "Inspecting, pecking, and manipulating food items such as oil palm nuts with the beak and feet. Wild grey parrots use fine beak dexterity to husk fibrous nuts and seeds.",
+      "context": "Authored virtual foraging props (never real room objects).",
+      "evidence_type": "authored_simulation",
+      "confidence": "high",
+      "animation_mapping": "Forage_Inspect_Peck / Forage_Manipulate_Reject",
+      "source_ids": ["maryland_zoo_agp", "wpt_agp"]
+    },
+    {
+      "behavior_id": "preen_groom",
+      "factual_label": "feather preening animation",
+      "category": "maintenance",
+      "description": "Drawing wing and tail feathers through the beak to realign barbules, clean plumage, and maintain flight efficiency when feeling secure on an elevated perch.",
+      "context": "Low-frequency maintenance behavior at a safe, elevated perch.",
+      "evidence_type": "authored_simulation",
+      "confidence": "high",
+      "animation_mapping": "Preen_Groom",
+      "source_ids": ["maryland_zoo_agp"]
+    },
+    {
+      "behavior_id": "vocalize_wild_call",
+      "factual_label": "species vocalization playback",
+      "category": "communication",
+      "description": "Natural whistles, chirps, and contact calls used in wild social coordination. Although famous for vocal mimicry in captivity, wild African grey parrots primarily communicate with natural flock calls and environmental sounds.",
+      "context": "3D spatial audio played from the parrot's location using licensed natural recordings.",
+      "evidence_type": "authored_simulation",
+      "confidence": "high",
+      "animation_mapping": "Vocalize_Call",
+      "source_ids": ["wpt_agp", "maryland_zoo_agp"]
+    },
+    {
+      "behavior_id": "alert_retreat",
+      "factual_label": "vigilant alert and cautious retreat animation",
+      "category": "antipredator_vigilance",
+      "description": "Sleeking feathers, pausing upright to orient toward sudden movement or close approach, and stepping or flying back to a safer elevated perch.",
+      "context": "Triggered when the user approaches rapidly or enters close personal space.",
+      "evidence_type": "authored_simulation",
+      "confidence": "high",
+      "animation_mapping": "Alert_Startle_Freeze -> Retreat_Cautious",
+      "source_ids": ["wpt_agp"]
+    },
+    {
+      "behavior_id": "cautious_approach_inspect",
+      "factual_label": "cautious approach and hand inspection animation",
+      "category": "investigation",
+      "description": "Orienting toward a calm beckoning gesture, moving to a comfortable elevated or nearby safe point, tilting the head to inspect from a respectful distance, and disengaging calmly.",
+      "context": "Triggered by recognized user beckon gesture with clearance checks.",
+      "evidence_type": "authored_simulation",
+      "confidence": "medium",
+      "animation_mapping": "Gesture_Inspect_Hand",
+      "source_ids": ["wpt_agp"]
+    }
+  ],
+  "conservation_actions": [
+    {
+      "title": "CITES Appendix I Trade Protection",
+      "summary": "Listed on CITES Appendix I (effective 2017), prohibiting commercial international trade in wild-caught African grey parrots.",
+      "geography": "Global / Range states across West and Central Africa",
+      "date_checked": "2026-12-10",
+      "source_id": "birdlife_agp"
+    },
+    {
+      "title": "Habitat Protection & Community Conservation",
+      "summary": "Conservation organizations work with local communities in West and Central Africa to protect mature forest nesting trees, monitor wild populations, and reduce poaching.",
+      "geography": "West and Central Africa",
+      "date_checked": "2026-12-10",
+      "source_id": "wpt_agp"
+    }
+  ],
+  "offline_fallback_facts": [
+    "The African grey parrot (Psittacus erithacus) is listed as Endangered (EN) on the IUCN Red List (2021 assessment), with a decreasing population trend.",
+    "Its major threats are unsustainable trapping for the wild bird trade and loss of mature tropical forest habitat in West and Central Africa.",
+    "African grey parrots have zygodactyl feet—two toes pointing forward and two backward—and use their hooked beak as a third limb to climb branches.",
+    "In the wild, oil palm nuts (Elaeis guineensis), seeds, and forest fruits make up a major part of their diet.",
+    "AI guide is currently offline. The simulated parrot encounter continues normally."
+  ],
+  "sources": [
+    {
+      "source_id": "birdlife_agp",
+      "publisher": "BirdLife International (DataZone / IUCN Red List authority for birds)",
+      "title": "Grey Parrot (Psittacus erithacus) Species Factsheet",
+      "url": "https://datazone.birdlife.org/species/factsheet/grey-parrot-psittacus-erithacus",
+      "access_date": "2026-12-10",
+      "license_note": "Verify current IUCN/BirdLife API and commercial attribution terms before public distribution."
+    },
+    {
+      "source_id": "maryland_zoo_agp",
+      "publisher": "The Maryland Zoo",
+      "title": "African Grey Parrot — Ecology, Flight, Perching, Climbing and Vocal Behavior",
+      "url": "https://www.marylandzoo.org/animal/african-grey-parrot/",
+      "access_date": "2026-12-10",
+      "license_note": "Educational reference; cite source without verbatim reproduction."
+    },
+    {
+      "source_id": "wpt_agp",
+      "publisher": "World Parrot Trust",
+      "title": "Grey Parrot Encyclopedia — Ecology, Range, Threats and Conservation",
+      "url": "https://parrots.org/encyclopedia/grey-parrot/",
+      "access_date": "2026-12-10",
+      "license_note": "Educational reference; cite source without verbatim reproduction."
+    }
+  ]
+}
